@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>school.learn.com</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f6f8;
+      color: #333;
+    }
+    header {
+      background: #2b7cff;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    nav {
+      background: #1f5fcc;
+      padding: 10px;
+      text-align: center;
+    }
+    nav a {
+      color: white;
+      margin: 0 10px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    main {
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    footer {
+      background: #222;
+      color: #ccc;
+      text-align: center;
+      padding: 15px;
+      margin-top: 30px;
+    }
+    </style>
+  <script>
+// simple password protection for games
+function unlockGames() {
+  const input = document.getElementById("gamePass").value;
+  if (input === "school123") {
+    document.getElementById("games-content").style.display = "block";
+    document.getElementById("games-locked").style.display = "none";
+  } else {
+    alert("Wrong password");
+  }
+}
+
+// simple blog system (no code editing needed)
+function addPost() {
+  const text = document.getElementById("postText").value;
+  if (!text) return;
+
+  const post = document.createElement("div");
+  post.className = "card";
+  post.innerHTML = `<h3>New Post</h3><p>${text}</p><small>Posted just now</small>`;
+
+  document.getElementById("posts").prepend(post);
+  document.getElementById("postText").value = "";
+}
+</script>
+</head>
+<body>
+
+  <header>
+    <h1>school.learn.com</h1>
+    <p>Learn smarter. Learn faster.</p>
+  </header>
+
+    <nav>
+    <a href="#">Home</a>
+    <a href="#">Math</a>
+    <a href="#">Science</a>
+    <a href="#">Coding</a>
+    <a href="#games">Games</a>
+    <a href="#">About</a>
+  </nav>
+
+  <main>
+    <div class="card">
+      <h2>Welcome</h2>
+      <p>This website is made to help students learn school subjects in a simple way.</p>
+    </div>
+
+    <div class="card">
+      <h2>Subjects</h2>
+      <ul>
+        <li>Math lessons and practice</li>
+        <li>Science facts and experiments</li>
+        <li>Coding with HTML, CSS, and Python</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Get Started</h2>
+      <p>Choose a subject above to begin learning.</p>
+    </div>
+          <div class="card">
+      <h2>Blog</h2>
+      <p>Write a post and click publish. No code editing needed.</p>
+
+      <textarea id="postText" placeholder="What's new?" style="width:100%;height:80px;"></textarea>
+      <br><br>
+      <button onclick="addPost()">Publish</button>
+
+      <div id="posts">
+        <div class="card">
+          <h3>First Post</h3>
+          <p>Welcome to my gaming blog! I will post updates, tips, and news here.</p>
+          <small>Posted on 2026</small>
+        </div>
+      </div>
+    </div>
+      <div class="card" id="games">
+      <h2 id="games">Games</h2>
+      <div id="games-locked">
+  <p>This section is locked.</p>
+  <input type="password" id="gamePass" placeholder="Enter password" />
+  <br><br>
+  <button onclick="unlockGames()">Unlock</button>
+</div>
+
+      <div id="games-content" style="display:none;">
+  <p>Games unlocked! Choose a link below:</p>
+  <ul>
+    <li><a href="https://example.com/unlocked-eaglercraft" target="_blank">Eaglercraft (school-safe link)</a></li>
+    <li><a href="https://example.com/unlocked-game2" target="_blank">Other Game</a></li>
+    <li><a href="https://example.com/unlocked-project" target="_blank">Game Projects</a></li>
+  </ul>
+</div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 school.learn.com</p>
+  </footer>
+
+</body>
+</html>
